@@ -214,7 +214,10 @@ class SmbShare private constructor(
                         .build(),
                 )
             try {
-                val connection = client.connect(config.server.trim())
+                val server = config.server.trim()
+val host = server.substringBefore(":")
+val port = server.substringAfter(":", "445").toInt()
+val connection = client.connect(host, port)
                 val session = connection.authenticate(authentication(config))
                 val share = session.connectShare(config.shareName) as DiskShare
                 return SmbShare(client, connection, session, share)
