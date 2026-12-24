@@ -12,6 +12,9 @@ plugins {
 
 android {
     defaultConfig {
+        ndk {
+    abiFilters += listOf("armeabi-v7a")
+        }
         versionCode = 18
         // App version is independent from CORES_VERSION in CoreUpdaterImpl (LemuroidCores tag).
         versionName = "1.2.1"
